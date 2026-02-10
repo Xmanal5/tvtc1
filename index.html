@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تدشين مبنى الكلية التقنية بالطائف</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+        body, html { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', Tahoma, sans-serif; overflow: hidden; background: #000; }
+
+        /* شعار الكلية في الأعلى */
+        .top-logo {
+            position: absolute;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000; 
+        }
+        .top-logo img {
+            height: 90px;
+            filter: brightness(0) invert(1);
+            object-fit: contain;
+        }
+
+        /* شاشة التدشين الأولية */
+        #inauguration-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url("bl.jpg") no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 15%;
+            transition: opacity 1.2s ease;
+        }
+
+        .init-text h1 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            line-height: 2;
+            margin-bottom: 40px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+        }
+
+        .launch-btn {
+            background: #fff;
+            color: #000;
+            padding: 15px 70px;
+            border-radius: 2px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border: 1px solid #d4af37;
+            cursor: pointer;
+            transition: 0.4s;
+            letter-spacing: 2px;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+        .launch-btn:hover { background: #d4af37; color: #fff; box-shadow: 0 0 40px rgba(212, 175, 55, 0.5); }
+
+        /* المحتوى الرئيسي */
+        #main-content {
+            display: none;
+            height: 100vh;
+            width: 100%;
+            position: relative;
+        }
+
+        /* الخط الذهبي الثابت */
+        .static-golden-line {
+            position: absolute;
+            top: 25%;
+            bottom: 25%;
+            right: 60px;
+            width: 4px;
+            background: #d4af37;
+            z-index: 10;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .vertical-carousel { height: 100%; }
+        .carousel-inner, .carousel-item { height: 100%; }
+
+        .carousel-item { 
+            background-size: cover; 
+            background-position: center; 
+            transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1); 
+            position: relative;
+        }
+
+        .carousel-item:nth-child(1) { background-image: url('bl2.jpeg'); }
+        .carousel-item:nth-child(2) { background-image: url('bl3.jpeg'); }
+        .carousel-item:nth-child(3) { background-image: url('bl5.jpeg'); }
+        .carousel-item:nth-child(4) { background-image: url('bl0.jpeg'); }
+        .carousel-item:nth-child(5) { background-image: url('bb5.jpeg'); }
+        .carousel-item:nth-child(6) { background-image: url('bl7.jpeg'); }
+
+        .carousel-overlay { 
+            position: absolute; 
+            inset: 0; 
+            background: linear-gradient(to left, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 100%);
+            z-index: 1; 
+        }
+
+        .text-overlay {
+            position: absolute;
+            top: 50%;
+            right: 90px;
+            transform: translateY(-50%);
+            max-width: 650px;
+            color: #fff;
+            z-index: 2;
+            opacity: 0;
+            text-align: right;
+            padding-right: 30px;
+        }
+
+        .text-overlay h1 {
+            font-size: 2.2rem;
+            line-height: 1.6;
+            margin: 0;
+            font-weight: 600;
+            text-shadow: 2px 2px 20px rgba(0,0,0,1);
+        }
+
+        .fade-up { animation: fadeRight 1.5s ease-out forwards; opacity: 1 !important; }
+        @keyframes fadeRight {
+            from { opacity: 0; transform: translate(40px, -50%); } 
+            to { opacity: 1; transform: translate(0, -50%); }
+        }
+
+        .carousel-vertical-nav {
+            position: absolute;
+            left: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .carousel-vertical-nav button {
+            width: 6px; height: 35px; border-radius: 3px; border: none; 
+            background: rgba(255,255,255,0.2); transition: 0.6s ease;
+        }
+        .carousel-vertical-nav button.active { background: #d4af37; height: 60px; box-shadow: 0 0 10px #d4af37; }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="top-logo">
+        <img src="logo (3).png" alt="شعار الكلية">
+    </div>
+
+    <div id="inauguration-screen">
+        <div class="init-text">
+            <h1>يسرّ الكلية التقنية للبنات بالطائف أن تتشرّف بتدشين مبناها،<br> 
+                 برعاية وتشريف صاحب السمو الأمير 
+            <br> سعود بن نهار بن سعود بن عبدالعزيز محافظ الطائف</h1>
+        </div>
+        <button class="launch-btn" onclick="startEvent()">تـدشـيـن</button>
+    </div>
+
+    <section id="main-content">
+        <div class="static-golden-line"></div>
+        <div id="videoCarousel" class="carousel slide vertical-carousel carousel-fade" data-bs-ride="carousel" data-bs-interval="8000">
+            <div class="carousel-inner">
+                
+                <div class="carousel-item active">
+                    <div class="carousel-overlay"></div>
+                    <div class="text-overlay fade-up">
+                        <h1>صرحٌ تقنيٌ شامخ.. يواكب طموح الوطن ويرسم ملامح المستقبل.</h1>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="carousel-overlay"></div>
+                    <div class="text-overlay">
+                        <h1>بأحدث المعايير العالمية.. نُعدُّ كفاءات نسائية تقود التحول الرقمي.</h1>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="carousel-overlay"></div>
+                    <div class="text-overlay">
+                        <h1>المهارة والتمكين.. ركائزنا في بناء جيلٍ يصنع الأثر وينافس عالمياً.</h1>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="carousel-overlay"></div>
+                    <div class="text-overlay">
+                        <h1>بيئة تدريبية مُلهمة.. تستثمر في عقول بناتنا لتحقيق تطلعات 2030.</h1>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="carousel-overlay"></div>
+                    <div class="text-overlay">
+                        <h1>ابتكار بلا حدود.. نمضي قدماً نحو الريادة في التدريب التقني والمهني.</h1>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <div class="carousel-overlay"></div>
+                    <div class="text-overlay">
+                        <h1>الكلية التقنية للبنات بالطائف.. شراكةٌ في البناء، وإبداعٌ في العطاء.</h1>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="carousel-vertical-nav">
+                <button data-bs-target="#videoCarousel" data-bs-slide-to="0" class="active"></button>
+                <button data-bs-target="#videoCarousel" data-bs-slide-to="1"></button>
+                <button data-bs-target="#videoCarousel" data-bs-slide-to="2"></button>
+                <button data-bs-target="#videoCarousel" data-bs-slide-to="3"></button>
+                <button data-bs-target="#videoCarousel" data-bs-slide-to="4"></button>
+                <button data-bs-target="#videoCarousel" data-bs-slide-to="5"></button>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function startEvent() {
+            // تشغيل الصوت وضبطه ليكون هادئاً
+            const music = document.getElementById('bg-music');
+            music.volume = 0.3; 
+            music.play();
+
+            const screen = document.getElementById('inauguration-screen');
+            screen.style.opacity = '0';
+            
+            setTimeout(() => {
+                screen.style.display = 'none';
+                const main = document.getElementById('main-content');
+                main.style.display = 'block';
+                
+                const carouselElement = document.querySelector('#videoCarousel');
+                const myCarousel = new bootstrap.Carousel(carouselElement, { 
+                    interval: 8000, 
+                    ride: 'carousel', 
+                    pause: false 
+                });
+                myCarousel.cycle(); 
+            }, 1200);
+        }
+
+        const carouselEl = document.querySelector('#videoCarousel');
+
+        carouselEl.addEventListener('slide.bs.carousel', () => {
+            document.querySelectorAll('.text-overlay').forEach(t => {
+                t.style.opacity = '0';
+                t.classList.remove('fade-up');
+            });
+        });
+
+        carouselEl.addEventListener('slid.bs.carousel', () => {
+            const items = carouselEl.querySelectorAll('.carousel-item');
+            const index = [...items].findIndex(i => i.classList.contains('active'));
+            
+            const dots = document.querySelectorAll('.carousel-vertical-nav button');
+            dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+            
+            const activeText = items[index].querySelector('.text-overlay');
+            if(activeText) {
+                void activeText.offsetWidth; 
+                activeText.classList.add('fade-up');
+            }
+        });
+    </script>
+</body>
+</html>
